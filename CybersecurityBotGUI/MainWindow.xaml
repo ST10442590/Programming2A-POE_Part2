@@ -1,0 +1,230 @@
+﻿<Window x:Class="CybersecurityBotGUI.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:CybersecurityBotGUI"
+        Title="Cybersecurity Awareness Assistant — South Africa"
+        Height="720" Width="1060" MinHeight="560" MinWidth="820"
+        WindowStartupLocation="CenterScreen" Background="#0D1117">
+
+
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- SIDEBAR -->
+        <Border Grid.Column="0" Background="#161B22"
+                BorderBrush="#30363D" BorderThickness="0,0,1,0">
+            <DockPanel>
+
+                <Border DockPanel.Dock="Top" Background="#0D1117" Padding="12,14">
+                    <StackPanel>
+                        <Border Background="#0D1117" BorderBrush="#1F3A5F"
+                                BorderThickness="1" CornerRadius="6"
+                                Padding="8,8" Margin="0,0,0,10">
+                            <TextBlock FontFamily="Consolas" FontSize="9.5"
+                                       Foreground="#3FB950"
+                                       HorizontalAlignment="Center"
+                                       TextAlignment="Center" LineHeight="14">
+                                <Run Text="  /\  /\  /\  "/><LineBreak/>
+                                <Run Text=" /  \/  \/  \ "/><LineBreak/>
+                                <Run Text="|  STAY SAFE  |"/><LineBreak/>
+                                <Run Text="|   ONLINE    |"/><LineBreak/>
+                                <Run Text=" \___________/ "/><LineBreak/>
+                            </TextBlock>
+                        </Border>
+                        <TextBlock Text="CyberBot" FontSize="15" FontWeight="Bold"
+                                   Foreground="#58A6FF" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding UserDisplayName, StringFormat='Session: {0}'}"
+                                   FontSize="11" Foreground="#8B949E"
+                                   HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                        <TextBlock Text="South Africa • 2026"
+                                   FontSize="10" Foreground="#30363D"
+                                   HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border DockPanel.Dock="Top" Height="1" Background="#30363D"/>
+
+                <TextBlock DockPanel.Dock="Top" Text="  QUICK TOPICS"
+                           FontSize="10" FontWeight="Bold" Foreground="#8B949E"
+                           Margin="0,10,0,6"/>
+
+                <ScrollViewer DockPanel.Dock="Top"
+                              VerticalScrollBarVisibility="Auto" Margin="6,0,6,0">
+                    <WrapPanel Margin="0,0,0,6">
+                        <Button Content="Password" Command="{Binding TopicCommand}" CommandParameter="password" Style="{StaticResource ChipStyle}"/>
+                        <Button Content="Phishing" Command="{Binding TopicCommand}" CommandParameter="phishing" Style="{StaticResource ChipStyle}"/>
+                        <Button Content="Malware" Command="{Binding TopicCommand}" CommandParameter="malware" Style="{StaticResource ChipStyle}"/>
+                        <Button Content="Browsing" Command="{Binding TopicCommand}" CommandParameter="safe browsing" Style="{StaticResource ChipStyle}"/>
+                        <Button Content="2FA" Command="{Binding TopicCommand}" CommandParameter="2fa" Style="{StaticResource ChipStyle}"/>
+                        <Button Content="Social" Command="{Binding TopicCommand}" CommandParameter="social media" Style="{StaticResource ChipStyle}"/>
+                        <Button Content="Email" Command="{Binding TopicCommand}" CommandParameter="email" Style="{StaticResource ChipStyle}"/>
+                        <Button Content="Identity" Command="{Binding TopicCommand}" CommandParameter="identity" Style="{StaticResource ChipStyle}"/>
+                        <Button Content="Shopping" Command="{Binding TopicCommand}" CommandParameter="shopping" Style="{StaticResource ChipStyle}"/>
+                        <Button Content="Hacked" Command="{Binding TopicCommand}" CommandParameter="hacked" Style="{StaticResource ChipStyle}"/>
+                        <Button Content="Help" Command="{Binding TopicCommand}" CommandParameter="help" Style="{StaticResource ChipStyle}"/>
+                    </WrapPanel>
+                </ScrollViewer>
+
+                <Border DockPanel.Dock="Top" Height="1" Background="#30363D" Margin="10,6"/>
+
+                <StackPanel DockPanel.Dock="Top" Margin="12,4,12,0">
+                    <TextBlock Text="  HOW TO USE" FontSize="10" FontWeight="Bold"
+                               Foreground="#8B949E" Margin="0,0,0,6"/>
+                    <Border Background="#0D1117" CornerRadius="6" Padding="8,8">
+                        <StackPanel>
+                            <TextBlock TextWrapping="Wrap" FontSize="11"
+                                       Foreground="#8B949E" Margin="0,0,0,5">
+                                Type <Run Foreground="#58A6FF">'tell me more'</Run> for follow-up details.
+                            </TextBlock>
+                            <TextBlock TextWrapping="Wrap" FontSize="11"
+                                       Foreground="#8B949E" Margin="0,0,0,5">
+                                Say <Run Foreground="#3FB950">'I'm interested in...'</Run> to save to memory.
+                            </TextBlock>
+                            <TextBlock TextWrapping="Wrap" FontSize="11"
+                                       Foreground="#8B949E" Margin="0,0,0,5">
+                                Express your mood — I'll adapt my response.
+                            </TextBlock>
+                            <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="#8B949E">
+                                Type <Run Foreground="#F85149">'hacked'</Run> for emergency steps.
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <Border DockPanel.Dock="Bottom" Background="#0D1117" Padding="12,8">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,4">
+                            <TextBlock Text="Mood:" FontSize="10" Foreground="#30363D"/>
+                            <TextBlock Text="{Binding SentimentLabel}"
+                                       FontSize="10" Foreground="#8B949E"
+                                       HorizontalAlignment="Right"/>
+                        </Grid>
+                        <Grid>
+                            <TextBlock Text="Memory:" FontSize="10" Foreground="#30363D"/>
+                            <TextBlock Text="{Binding MemoryStatus}"
+                                       FontSize="10" Foreground="#3FB950"
+                                       HorizontalAlignment="Right"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Button DockPanel.Dock="Bottom" Content="🗑️  Clear Chat"
+                        Command="{Binding ClearCommand}"
+                        Margin="12,4" Padding="0,8"
+                        Background="#21262D" Foreground="#8B949E"
+                        BorderBrush="#30363D" BorderThickness="1" Cursor="Hand">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="6" Padding="0,8">
+                                <ContentPresenter HorizontalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#30363D"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+            </DockPanel>
+        </Border>
+
+        <!-- MAIN CHAT AREA -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="#161B22" BorderBrush="#30363D"
+                    BorderThickness="0,0,0,1" Padding="18,12">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Ellipse Width="10" Height="10" Fill="#3FB950" Margin="0,0,8,0"/>
+                        <TextBlock Text="Cybersecurity Awareness Assistant"
+                                   FontSize="14" FontWeight="Bold" Foreground="#E6EDF3"/>
+                        <TextBlock Text=" — Online" FontSize="12" Foreground="#3FB950"
+                                   VerticalAlignment="Bottom" Margin="0,0,0,1"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                                VerticalAlignment="Center">
+                        <TextBlock Text="{Binding MessageCount, StringFormat='{}{0} messages'}"
+                                   FontSize="10" Foreground="#30363D" Margin="0,0,12,0"/>
+                        <TextBlock Text="Stay Safe Online"
+                                   FontSize="11" Foreground="#8B949E"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <ScrollViewer Grid.Row="1" x:Name="ChatScroller"
+                          VerticalScrollBarVisibility="Auto"
+                          Background="#0D1117" Padding="16,10">
+                <ItemsControl ItemsSource="{Binding Messages}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,5">
+                                <Border
+                                        MaxWidth="580"
+                                        BorderThickness="2" CornerRadius="12"
+                                        Padding="14,10" Margin="0,2">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,6">
+                                            <TextBlock Text="{Binding SenderLabel}"
+                                                       FontSize="11" FontWeight="Bold"
+                                                       Foreground="#8B949E"/>
+                                            <TextBlock Text="{Binding TimeLabel}"
+                                                       FontSize="10" Foreground="#30363D"
+                                                       HorizontalAlignment="Right"/>
+                                        </Grid>
+                                        <TextBlock Text="{Binding Text}"
+                                                   TextWrapping="Wrap" FontSize="13"
+                                                   LineHeight="20" FontFamily="Segoe UI"
+                                                   Foreground="#E6EDF3"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <Border Grid.Row="2" Background="#161B22" BorderBrush="#30363D"
+                    BorderThickness="0,1,0,0" Padding="16,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" Style="{StaticResource InputBoxStyle}"
+                             Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged}"
+                             x:Name="InputBox" KeyDown="InputBox_KeyDown"
+                             Margin="0,0,10,0" MinHeight="40" VerticalContentAlignment="Center"/>
+                    <Button Grid.Column="1" Content="Send  ➤"
+                            Style="{StaticResource SendButtonStyle}"
+                            Command="{Binding SendCommand}" MinWidth="88" Height="40"/>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="3" Background="#0D1117" BorderBrush="#21262D"
+                    BorderThickness="0,1,0,0" Padding="16,4">
+                <Grid>
+                    <TextBlock Text="Press Enter or click Send  •  Type 'help' for all topics"
+                               FontSize="10" Foreground="#30363D"/>
+                    <TextBlock Text="PROG6221 — Part 2  •  Cybersecurity Awareness Bot"
+                               FontSize="10" Foreground="#21262D"
+                               HorizontalAlignment="Right"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

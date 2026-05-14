@@ -1,0 +1,55 @@
+﻿<Window x:Class="CybersecurityBotGUI.Views.SplashWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"c:\users\thabangthamae\source\repos\cybersecuritybotgui\views\splashwindow.xaml.cs
+c:\users\thabangthamae\source\repos\cybersecuritybotgui\views\splashwindow.xaml
+
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cybersecurity Awareness Assistant"
+        Height="500" Width="480"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#0D1117">
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="40">
+
+        <Border Width="80" Height="80" Background="#1F3A5F" CornerRadius="40"
+                HorizontalAlignment="Center" Margin="0,0,0,16">
+            <TextBlock Text="🛡️" FontSize="38"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+
+        <TextBlock Text="CYBERSECURITY" FontSize="20" FontWeight="Bold"
+                   Foreground="#58A6FF" HorizontalAlignment="Center"/>
+        <TextBlock Text="AWARENESS ASSISTANT" FontSize="13" Foreground="#3FB950"
+                   HorizontalAlignment="Center" Margin="0,2,0,4"/>
+        <TextBlock Text="South Africa 2026" FontSize="11" Foreground="#8B949E"
+                   HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+        <Border Background="#161B22" BorderBrush="#30363D" BorderThickness="1"
+                CornerRadius="8" Padding="16,10" Margin="0,0,0,20">
+            <TextBlock FontFamily="Consolas" FontSize="11" Foreground="#3FB950"
+                       HorizontalAlignment="Center" TextAlignment="Center">
+                <Run Text="  /\  /\  /\  "/><LineBreak/>
+                <Run Text=" /  \/  \/  \ "/><LineBreak/>
+                <Run Text="|  STAY SAFE  |"/><LineBreak/>
+                <Run Text="|   ONLINE    |"/><LineBreak/>
+                <Run Text=" \___________/ "/><LineBreak/>
+            </TextBlock>
+        </Border>
+
+        <TextBlock Text="What is your name?" FontSize="12" Foreground="#8B949E"
+                   HorizontalAlignment="Center" Margin="0,0,0,8"/>
+
+        <TextBox x:Name="NameBox" Style="{StaticResource InputBoxStyle}"
+                 Width="260" FontSize="14" HorizontalAlignment="Center"
+                 KeyDown="NameBox_KeyDown" Margin="0,0,0,16"/>
+
+        <Button Content="Start Secure Session  →"
+                Style="{StaticResource SendButtonStyle}"
+                Width="210" Height="42"
+                HorizontalAlignment="Center"
+                Click="StartButton_Click"/>
+
+        <TextBlock Text="Dept. of Cybersecurity  •  PROG6221"
+                   FontSize="10" Foreground="#30363D"
+                   HorizontalAlignment="Center" Margin="0,16,0,0"/>
+    </StackPanel>
+</Window>

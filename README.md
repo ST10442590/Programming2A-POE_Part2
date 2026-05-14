@@ -137,4 +137,4 @@ Runs automatically on every push:
 
 11. Licence
 
-Submitted as academic work for PROG6221 at the IIE / Varsity College.
+Submitted as academic work for PROG6221 at Emeris Sandton.
